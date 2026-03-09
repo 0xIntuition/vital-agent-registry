@@ -1,0 +1,340 @@
+# Skill registry queries for GraphQL repository implementation
+
+# Query all skills (atoms with is-type Skill triple)
+query GetRegistrySkills($limit: Int, $offset: Int, $orderBy: [atoms_order_by!]) {
+  total: atoms_aggregate(
+    where: {
+      as_subject_triples: {
+        predicate: { label: { _eq: "is" } }
+        object: { label: { _eq: "Skill" } }
+      }
+    }
+  ) {
+    aggregate {
+      count
+    }
+  }
+  atoms(
+    where: {
+      as_subject_triples: {
+        predicate: { label: { _eq: "is" } }
+        object: { label: { _eq: "Skill" } }
+      }
+    }
+    limit: $limit
+    offset: $offset
+    order_by: $orderBy
+  ) {
+    term_id
+    label
+    image
+    cached_image {
+      url
+      safe
+    }
+    type
+    data
+    created_at
+    updated_at
+    creator {
+      id
+      label
+      image
+    }
+    value {
+      thing {
+        name
+        description
+        image
+        cached_image { url safe }
+        url
+      }
+      json_object {
+        name: data(path: "name")
+        description: data(path: "description")
+      }
+    }
+    term {
+      total_market_cap
+      positions_aggregate {
+        aggregate { count }
+      }
+      vaults(order_by: { curve_id: asc }) {
+        term_id
+        curve_id
+        current_share_price
+        total_shares
+        total_assets
+        position_count
+        market_cap
+      }
+    }
+    as_subject_triples(
+      where: {
+        predicate: {
+          label: {
+            _in: ["has-capability"]
+          }
+        }
+      }
+    ) {
+      term_id
+      counter_term_id
+      predicate {
+        term_id
+        label
+      }
+      object {
+        term_id
+        label
+        image
+        cached_image { url safe }
+        type
+        data
+        value {
+          thing { name description image url }
+          json_object {
+            name: data(path: "name")
+        description: data(path: "description")
+          }
+        }
+      }
+      term {
+        vaults(order_by: { curve_id: asc }) {
+          term_id
+          curve_id
+          current_share_price
+          total_shares
+          total_assets
+          position_count
+          market_cap
+        }
+      }
+    }
+  }
+}
+
+# Query single skill by term_id
+query GetRegistrySkill($termId: String!) {
+  atom(term_id: $termId) {
+    term_id
+    label
+    image
+    cached_image {
+      url
+      safe
+    }
+    type
+    data
+    created_at
+    updated_at
+    creator {
+      id
+      label
+      image
+    }
+    value {
+      thing {
+        name
+        description
+        image
+        cached_image { url safe }
+        url
+      }
+      json_object {
+        name: data(path: "name")
+        description: data(path: "description")
+      }
+    }
+    term {
+      total_market_cap
+      positions_aggregate {
+        aggregate { count }
+      }
+      vaults(order_by: { curve_id: asc }) {
+        term_id
+        curve_id
+        current_share_price
+        total_shares
+        total_assets
+        position_count
+        market_cap
+      }
+    }
+    as_subject_triples {
+      term_id
+      counter_term_id
+      predicate {
+        term_id
+        label
+      }
+      object {
+        term_id
+        label
+        image
+        cached_image { url safe }
+        type
+        data
+        value {
+          thing { name description image url }
+          json_object {
+            name: data(path: "name")
+        description: data(path: "description")
+          }
+        }
+      }
+      term {
+        vaults(order_by: { curve_id: asc }) {
+          term_id
+          curve_id
+          current_share_price
+          total_shares
+          total_assets
+          position_count
+          market_cap
+        }
+      }
+    }
+  }
+}
+
+# Search skills by text query
+query SearchSkills($searchTerm: String!, $limit: Int, $platformId: String) {
+  atoms(
+    where: {
+      _and: [
+        {
+          _or: [
+            { label: { _ilike: $searchTerm } }
+            { data: { _ilike: $searchTerm } }
+          ]
+        }
+        {
+          as_subject_triples: {
+            predicate: { label: { _eq: "is" } }
+            object: { label: { _eq: "Skill" } }
+          }
+        }
+      ]
+    }
+    limit: $limit
+    order_by: [{ term: { total_market_cap: desc_nulls_last } }]
+  ) {
+    term_id
+    label
+    image
+    cached_image {
+      url
+      safe
+    }
+    type
+    data
+    created_at
+    value {
+      thing {
+        name
+        description
+        image
+        url
+      }
+    }
+    term {
+      total_market_cap
+      vaults(order_by: { curve_id: asc }) {
+        term_id
+        curve_id
+        current_share_price
+        total_shares
+        total_assets
+        position_count
+        market_cap
+      }
+    }
+    as_subject_triples(
+      where: {
+        predicate: {
+          label: { _in: ["has-capability"] }
+        }
+      }
+    ) {
+      term_id
+      counter_term_id
+      predicate {
+        term_id
+        label
+      }
+      object {
+        term_id
+        label
+        image
+        type
+      }
+      term {
+        vaults(order_by: { curve_id: asc }) {
+          term_id
+          curve_id
+          total_assets
+          position_count
+        }
+      }
+    }
+  }
+}
+
+# Get skills by platform (DEPRECATED in v3 - belongs-to predicate removed)
+# Platform info is now in metadata, not a triple. This query is kept for reference.
+
+# Get skills for an agent (via uses triples)
+query GetSkillsForAgent($agentId: String!) {
+  triples(
+    where: {
+      subject_id: { _eq: $agentId }
+      predicate: { label: { _eq: "uses" } }
+    }
+  ) {
+    object {
+      term_id
+      label
+      image
+      cached_image { url safe }
+      type
+      data
+      created_at
+      value {
+        thing { name description image url }
+      }
+      term {
+        total_market_cap
+        vaults(order_by: { curve_id: asc }) {
+          term_id
+          curve_id
+          current_share_price
+          total_shares
+          total_assets
+          position_count
+          market_cap
+        }
+      }
+      as_subject_triples(
+        where: {
+          predicate: {
+            label: { _in: ["has-capability"] }
+          }
+        }
+      ) {
+        term_id
+        counter_term_id
+        predicate { term_id label }
+        object { term_id label image type }
+        term {
+          vaults(order_by: { curve_id: asc }) {
+            term_id
+            curve_id
+            total_assets
+            position_count
+          }
+        }
+      }
+    }
+  }
+}

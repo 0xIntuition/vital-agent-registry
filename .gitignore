@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.react-router/
+.artifacts/
+playwright-report/
+test-results/
+*.local
+.env
+.env.*
+!.env.example
+term-id-map.json

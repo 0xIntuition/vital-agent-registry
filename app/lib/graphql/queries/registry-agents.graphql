@@ -1,0 +1,249 @@
+# Agent registry queries for GraphQL repository implementation
+
+# Query all agents (atoms with is-type Agent triple)
+query GetRegistryAgents($limit: Int, $offset: Int, $orderBy: [atoms_order_by!]) {
+  total: atoms_aggregate(
+    where: {
+      as_subject_triples: {
+        predicate: { label: { _eq: "is" } }
+        object: { label: { _eq: "Agent" } }
+      }
+    }
+  ) {
+    aggregate {
+      count
+    }
+  }
+  atoms(
+    where: {
+      as_subject_triples: {
+        predicate: { label: { _eq: "is" } }
+        object: { label: { _eq: "Agent" } }
+      }
+    }
+    limit: $limit
+    offset: $offset
+    order_by: $orderBy
+  ) {
+    term_id
+    label
+    image
+    cached_image {
+      url
+      safe
+    }
+    type
+    data
+    created_at
+    creator {
+      id
+      label
+      image
+      cached_image { url safe }
+    }
+    value {
+      thing {
+        name
+        description
+        image
+        cached_image { url safe }
+        url
+      }
+      json_object {
+        name: data(path: "name")
+        description: data(path: "description")
+      }
+    }
+    term {
+      total_market_cap
+      positions_aggregate {
+        aggregate { count }
+      }
+      vaults(order_by: { curve_id: asc }) {
+        term_id
+        curve_id
+        current_share_price
+        total_shares
+        total_assets
+        position_count
+        market_cap
+      }
+    }
+    as_subject_triples(
+      where: {
+        predicate: {
+          label: {
+            _in: ["has-capability", "uses", "has-metadata", "created-by"]
+          }
+        }
+      }
+    ) {
+      term_id
+      predicate {
+        term_id
+        label
+      }
+      object {
+        term_id
+        label
+        image
+        cached_image { url safe }
+        type
+        data
+        value {
+          thing { name description image url }
+          json_object {
+            name: data(path: "name")
+        description: data(path: "description")
+          }
+        }
+      }
+    }
+  }
+}
+
+# Query single agent by term_id
+query GetRegistryAgent($termId: String!) {
+  atom(term_id: $termId) {
+    term_id
+    label
+    image
+    cached_image {
+      url
+      safe
+    }
+    type
+    data
+    created_at
+    updated_at
+    creator {
+      id
+      label
+      image
+      cached_image { url safe }
+    }
+    value {
+      thing {
+        name
+        description
+        image
+        cached_image { url safe }
+        url
+      }
+      json_object {
+        name: data(path: "name")
+        description: data(path: "description")
+      }
+    }
+    term {
+      total_market_cap
+      positions_aggregate {
+        aggregate { count }
+      }
+      vaults(order_by: { curve_id: asc }) {
+        term_id
+        curve_id
+        current_share_price
+        total_shares
+        total_assets
+        position_count
+        market_cap
+      }
+    }
+    as_subject_triples {
+      term_id
+      predicate {
+        term_id
+        label
+      }
+      object {
+        term_id
+        label
+        image
+        cached_image { url safe }
+        type
+        data
+        value {
+          thing { name description image url }
+          json_object {
+            name: data(path: "name")
+        description: data(path: "description")
+          }
+        }
+      }
+    }
+  }
+}
+
+# Search agents by text query
+query SearchAgents($searchTerm: String!, $limit: Int) {
+  atoms(
+    where: {
+      _and: [
+        {
+          _or: [
+            { label: { _ilike: $searchTerm } }
+            { data: { _ilike: $searchTerm } }
+          ]
+        }
+        {
+          as_subject_triples: {
+            predicate: { label: { _eq: "is" } }
+            object: { label: { _eq: "Agent" } }
+          }
+        }
+      ]
+    }
+    limit: $limit
+    order_by: [{ term: { total_market_cap: desc_nulls_last } }]
+  ) {
+    term_id
+    label
+    image
+    cached_image {
+      url
+      safe
+    }
+    type
+    data
+    created_at
+    value {
+      thing {
+        name
+        description
+        image
+        url
+      }
+    }
+    term {
+      total_market_cap
+      vaults(order_by: { curve_id: asc }) {
+        term_id
+        curve_id
+        current_share_price
+        total_shares
+        total_assets
+        position_count
+        market_cap
+      }
+    }
+    as_subject_triples(
+      where: {
+        predicate: {
+          label: { _in: ["has-capability", "uses"] }
+        }
+      }
+    ) {
+      predicate {
+        term_id
+        label
+      }
+      object {
+        term_id
+        label
+        image
+        type
+      }
+    }
+  }
+}

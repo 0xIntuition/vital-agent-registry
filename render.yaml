@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: intuition-agent-registry
+    runtime: node
+    region: oregon
+    plan: starter
+    buildCommand: pnpm install && pnpm build
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: CHAIN
+        value: testnet
+      - key: DEPLOY_ENV
+        value: testnet
+      - key: GRAPHQL_API_URL_PRIVATE
+        sync: false
+      - key: GRAPHQL_API_BEARER_TOKEN
+        sync: false
+      - key: ALLOWED_DOMAINS
+        sync: false
+      - key: ORIGIN_URL
+        sync: false
+      - key: WALLET_CONNECT_PROJECT_ID
+        sync: false
+      - key: PINATA_JWT
+        sync: false
+      - key: REGISTRY_WRITE_PROFILE
+        value: shared
+      - key: ALLOW_REMOTE_WRITES
+        value: "1"
+      - key: REGISTRY_BASE_URL
+        sync: false
+      - key: PRIVATE_KEY
+        sync: false

@@ -1,0 +1,280 @@
+@import 'tailwindcss';
+
+/* ── Spacebot Zone Token System ─────────────────────────────────── */
+
+/* Dark mode (default) */
+:root {
+  /* Accent zone (purple) */
+  --accent: 282 70% 56%;
+  --accent-faint: 282 65% 64%;
+  --accent-deep: 282 75% 48%;
+
+  /* Ink zone (text colors) */
+  --ink-default: 240 15% 89%;
+  --ink-dull: 240 10% 59%;
+  --ink-faint: 240 13% 33%;
+
+  /* Sidebar zone */
+  --sidebar-box: 240 22% 3%;
+  --sidebar-line: 240 20% 12%;
+  --sidebar-ink: 240 15% 88%;
+  --sidebar-ink-dull: 240 10% 55%;
+  --sidebar-ink-faint: 240 13% 33%;
+  --sidebar-divider: 240 18% 10%;
+  --sidebar-button: 240 18% 8%;
+  --sidebar-button-hover: 240 20% 14%;
+  --sidebar-selected: 282 40% 15%;
+  --sidebar-selected-ink: 282 70% 70%;
+  --sidebar-width: 224px;
+  --sidebar-collapsed-width: 56px;
+
+  /* App zone */
+  --app-box: 240 17% 9%;
+  --app-box-light: 240 22% 13%;
+  --app-box-dark: 240 20% 5%;
+  --app-box-darker: 240 22% 3%;
+  --app-line: 240 22% 15%;
+  --app-input: 240 18% 10%;
+  --app-input-focus: 240 22% 15%;
+  --app-button: 240 20% 12%;
+  --app-button-hover: 240 19% 18%;
+  --app-button-active: 240 19% 22%;
+  --app-hover: 240 20% 12%;
+  --app-divider: 240 20% 12%;
+  --app-frame: 240 22% 4%;
+
+  /* Semantic colors (static) */
+  --gain: hsl(142 71% 45%);
+  --loss: hsl(0 84% 60%);
+  --scrim-text: hsl(0 0% 100% / 0.7);
+
+  /* Shadows (glass inset highlights) */
+  --sh-card: 0 2px 10px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05);
+  --sh-card-hover: 0 4px 15px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+  --sh-glow: 0 0 20px hsl(var(--accent) / 0.15);
+
+  /* Backward compat mapping (existing Tailwind classes keep working) */
+  --bg: hsl(var(--app-box-dark));
+  --fg: hsl(var(--ink-default));
+  --muted: hsl(var(--app-box-light));
+  --muted-fg: hsl(var(--ink-dull));
+  --border: hsl(var(--app-line));
+  --card: hsl(var(--app-box));
+  --card-fg: hsl(var(--ink-default));
+  --brand: hsl(var(--accent));
+  --brand-muted: hsl(var(--accent-faint));
+  --brand-subtle: hsl(282 30% 12%);
+  --brand-glow: hsl(var(--accent) / 0.15);
+}
+
+/* Light theme */
+[data-theme='light'] {
+  --accent: 282 70% 45%;
+  --accent-faint: 282 40% 80%;
+  --accent-deep: 282 75% 35%;
+
+  --ink-default: 235 15% 15%;
+  --ink-dull: 235 10% 40%;
+  --ink-faint: 235 8% 60%;
+
+  --sidebar-box: 235 10% 96%;
+  --sidebar-line: 235 8% 88%;
+  --sidebar-ink: 235 12% 20%;
+  --sidebar-ink-dull: 235 8% 45%;
+  --sidebar-ink-faint: 235 6% 65%;
+  --sidebar-divider: 235 8% 90%;
+  --sidebar-button: 235 8% 94%;
+  --sidebar-button-hover: 235 10% 90%;
+  --sidebar-selected: 282 40% 92%;
+  --sidebar-selected-ink: 282 70% 35%;
+
+  --app-box: 0 0% 100%;
+  --app-box-light: 235 8% 96%;
+  --app-box-dark: 235 10% 98%;
+  --app-box-darker: 235 12% 94%;
+  --app-line: 235 8% 88%;
+  --app-input: 0 0% 100%;
+  --app-input-focus: 235 8% 98%;
+  --app-button: 235 8% 94%;
+  --app-button-hover: 235 8% 90%;
+  --app-button-active: 235 8% 86%;
+  --app-hover: 235 8% 96%;
+  --app-divider: 235 8% 90%;
+  --app-frame: 235 8% 97%;
+
+  --scrim-text: hsl(0 0% 0% / 0.7);
+
+  --sh-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --sh-card-hover: 0 4px 12px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+  --sh-glow: 0 0 20px hsl(var(--accent) / 0.1);
+
+  --bg: hsl(var(--app-box-dark));
+  --fg: hsl(var(--ink-default));
+  --muted: hsl(var(--app-box-light));
+  --muted-fg: hsl(var(--ink-dull));
+  --border: hsl(var(--app-line));
+  --card: hsl(var(--app-box));
+  --card-fg: hsl(var(--ink-default));
+  --brand: hsl(var(--accent));
+  --brand-muted: hsl(var(--accent-faint));
+  --brand-subtle: hsl(282 30% 95%);
+  --brand-glow: hsl(var(--accent) / 0.1);
+}
+
+/* ── Tailwind theme tokens ─────────────────────────────────────── */
+
+@theme {
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Themed colors -> reference raw CSS vars */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-fg);
+
+  --color-brand: var(--brand);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-glow: var(--brand-glow);
+
+  /* Sidebar zone colors */
+  --color-sidebar-box: hsl(var(--sidebar-box));
+  --color-sidebar-line: hsl(var(--sidebar-line));
+  --color-sidebar-ink: hsl(var(--sidebar-ink));
+  --color-sidebar-ink-dull: hsl(var(--sidebar-ink-dull));
+  --color-sidebar-ink-faint: hsl(var(--sidebar-ink-faint));
+  --color-sidebar-divider: hsl(var(--sidebar-divider));
+  --color-sidebar-button: hsl(var(--sidebar-button));
+  --color-sidebar-button-hover: hsl(var(--sidebar-button-hover));
+  --color-sidebar-selected: hsl(var(--sidebar-selected));
+  --color-sidebar-selected-ink: hsl(var(--sidebar-selected-ink));
+
+  /* App zone colors */
+  --color-app-box: hsl(var(--app-box));
+  --color-app-box-light: hsl(var(--app-box-light));
+  --color-app-box-dark: hsl(var(--app-box-dark));
+  --color-app-box-darker: hsl(var(--app-box-darker));
+  --color-app-line: hsl(var(--app-line));
+  --color-app-input: hsl(var(--app-input));
+  --color-app-input-focus: hsl(var(--app-input-focus));
+  --color-app-button: hsl(var(--app-button));
+  --color-app-button-hover: hsl(var(--app-button-hover));
+  --color-app-button-active: hsl(var(--app-button-active));
+  --color-app-hover: hsl(var(--app-hover));
+  --color-app-divider: hsl(var(--app-divider));
+  --color-app-frame: hsl(var(--app-frame));
+
+  /* Ink zone colors */
+  --color-ink-default: hsl(var(--ink-default));
+  --color-ink-dull: hsl(var(--ink-dull));
+  --color-ink-faint: hsl(var(--ink-faint));
+
+  /* Classification colors (static) */
+  --color-class-person: hsl(210 100% 56%);
+  --color-class-book: hsl(38 92% 50%);
+  --color-class-company: hsl(280 83% 58%);
+  --color-class-thing: hsl(142 71% 45%);
+  --color-class-place: hsl(0 84% 60%);
+  --color-class-opengraph: hsl(185 64% 51%);
+
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-scrim-text: var(--scrim-text);
+
+  --shadow-card: var(--sh-card);
+  --shadow-card-hover: var(--sh-card-hover);
+  --shadow-glow: var(--sh-glow);
+
+  --radius-card: 0.75rem;
+  --radius-badge: 0.5rem;
+  --radius-full: 9999px;
+}
+
+/* ── Base styles ───────────────────────────────────────────────── */
+
+@layer base {
+  body {
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg);
+    color: var(--fg);
+    touch-action: manipulation;
+    font-family: var(--font-sans);
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Utilities ─────────────────────────────────────────────────── */
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── Effects ───────────────────────────────────────────────────── */
+
+@keyframes holo-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.holo-shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 55%,
+    transparent 60%
+  ),
+  conic-gradient(
+    from 0deg,
+    hsl(var(--accent) / 0.15),
+    hsl(210 100% 56% / 0.15),
+    hsl(142 71% 45% / 0.15),
+    hsl(38 92% 50% / 0.15),
+    hsl(0 84% 60% / 0.15),
+    hsl(var(--accent) / 0.15)
+  );
+  background-size: 200% 200%, 100% 100%;
+  animation: holo-shimmer 3s ease-in-out infinite;
+  mix-blend-mode: color-dodge;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px hsl(var(--accent) / 0.15), 0 0 30px hsl(var(--accent) / 0.05);
+  }
+  50% {
+    box-shadow: 0 0 25px hsl(var(--accent) / 0.25), 0 0 50px hsl(var(--accent) / 0.1);
+  }
+}
+
+.glow-hot {
+  animation: glow-pulse 2s ease-in-out infinite;
+  border-radius: var(--radius-card);
+}

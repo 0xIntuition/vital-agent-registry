@@ -1,0 +1,105 @@
+/* ── Agent View Theme (Matrix/Phosphor Aesthetic) ──────────────── */
+
+/* Override zone tokens when agent view is active */
+[data-theme='agent'] {
+  /* Accent shifts to green */
+  --accent: 120 100% 50%;
+  --accent-faint: 120 40% 20%;
+  --accent-deep: 120 90% 35%;
+
+  /* Ink shifts to green */
+  --ink-default: 120 80% 75%;
+  --ink-dull: 120 40% 45%;
+  --ink-faint: 120 25% 30%;
+
+  /* App zone shifts to green-tinted dark */
+  --app-box: 120 20% 5%;
+  --app-box-light: 120 15% 8%;
+  --app-box-dark: 120 20% 2%;
+  --app-box-darker: 120 20% 1%;
+  --app-line: 120 30% 12%;
+  --app-input: 120 20% 4%;
+  --app-input-focus: 120 20% 8%;
+  --app-button: 120 20% 8%;
+  --app-button-hover: 120 20% 12%;
+  --app-button-active: 120 20% 16%;
+  --app-hover: 120 15% 8%;
+  --app-divider: 120 20% 10%;
+  --app-frame: 120 20% 2%;
+
+  /* Sidebar follows green */
+  --sidebar-box: 120 20% 4%;
+  --sidebar-line: 120 25% 10%;
+  --sidebar-ink: 120 60% 65%;
+  --sidebar-ink-dull: 120 30% 40%;
+  --sidebar-ink-faint: 120 20% 25%;
+  --sidebar-divider: 120 20% 8%;
+  --sidebar-button: 120 20% 6%;
+  --sidebar-button-hover: 120 25% 10%;
+  --sidebar-selected: 120 40% 10%;
+  --sidebar-selected-ink: 120 100% 55%;
+
+  /* Backward compat */
+  --bg: hsl(var(--app-box-dark));
+  --fg: hsl(var(--ink-default));
+  --muted: hsl(var(--app-box-light));
+  --muted-fg: hsl(var(--ink-dull));
+  --border: hsl(var(--app-line));
+  --card: hsl(var(--app-box));
+  --card-fg: hsl(var(--ink-default));
+  --brand: hsl(var(--accent));
+  --brand-muted: hsl(var(--accent-faint));
+  --brand-subtle: hsl(120 30% 8%);
+  --brand-glow: hsl(120 100% 50% / 0.15);
+
+  /* Shadows with green glow */
+  --sh-card: 0 0 10px hsl(120 100% 50% / 0.05);
+  --sh-card-hover: 0 0 20px hsl(120 100% 50% / 0.15);
+  --sh-glow: 0 0 30px hsl(120 100% 50% / 0.2);
+
+  /* Font override to monospace */
+  --font-sans: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Matrix scanline overlay effect (subtle, non-obtrusive) */
+[data-theme='agent'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    hsl(120 100% 50% / 0.03) 2px,
+    hsl(120 100% 50% / 0.03) 4px
+  );
+}
+
+/* ── Agent View Utility Classes ───────────────────────────────── */
+
+/* Green glow pulse effect */
+@keyframes agent-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px hsl(120 100% 50% / 0.15), 0 0 30px hsl(120 100% 50% / 0.05);
+  }
+  50% {
+    box-shadow: 0 0 25px hsl(120 100% 50% / 0.25), 0 0 50px hsl(120 100% 50% / 0.1);
+  }
+}
+
+.agent-glow {
+  animation: agent-glow-pulse 2s ease-in-out infinite;
+  border-radius: var(--radius-card);
+}
+
+/* Subtle text flicker effect (very subtle, for headers) */
+@keyframes agent-text-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+}
+
+.agent-text-flicker {
+  animation: agent-text-flicker 3s ease-in-out infinite;
+}

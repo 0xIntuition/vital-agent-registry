@@ -1,0 +1,10 @@
+{
+  "baseClaims": [
+    { "subject": "agent:planner", "predicate": "uses-skill", "object": "skill:analysis" },
+    { "subject": "agent:planner", "predicate": "has-capability", "object": "cap:reasoning" }
+  ],
+  "contextClaims": [
+    { "subject": "agent:planner", "predicate": "in-context-of", "object": "task:incident-response" },
+    { "subject": "agent:planner", "predicate": "during-period", "object": "window:2026Q1" }
+  ]
+}
